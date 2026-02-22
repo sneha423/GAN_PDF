@@ -220,22 +220,22 @@ def main():
     print(f"b_r = {br}")
 
     # Plot PDF estimate and compare to empirical histogram of real z
+        # Create folder for plots
+    os.makedirs("plots", exist_ok=True)
+
+    # Plot 1: real z histogram + GAN-based KDE PDF
     plt.figure(figsize=(8, 5))
-
-    # Real data histogram (normalized)
     plt.hist(z_data, bins=60, density=True, alpha=0.4, label="Real z (histogram)")
-
-    # GAN-generated KDE PDF
     plt.plot(z_grid, pdf_values, 'r-', label="GAN-based p_hat(z) via KDE")
-
     plt.xlabel("z")
     plt.ylabel("Density")
     plt.title("PDF of transformed variable z learned via GAN")
     plt.legend()
     plt.tight_layout()
+    plt.savefig("plots/pdf_real_vs_gan.png", dpi=300)
     plt.show()
 
-    # Optionally also visualize histogram of fake samples
+    # Plot 2: histogram of generated samples
     plt.figure(figsize=(8, 5))
     plt.hist(fake_samples, bins=60, density=True, alpha=0.5, label="Generated z_f (hist)")
     plt.xlabel("z_f")
@@ -243,7 +243,9 @@ def main():
     plt.title("Histogram of GAN-generated samples z_f")
     plt.legend()
     plt.tight_layout()
+    plt.savefig("plots/generated_z_hist.png", dpi=300)
     plt.show()
+
 
 
 if __name__ == "__main__":
